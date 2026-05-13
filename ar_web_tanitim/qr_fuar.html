@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Fuar QR Kodu</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0e1a;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: #141927;
+      border: 1px solid rgba(0,210,255,0.3);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 0 60px rgba(0,210,255,0.1);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0,255,136,0.15);
+      border: 1px solid rgba(0,255,136,0.5);
+      color: #00ff88;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    p { color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 28px; line-height: 1.6; }
+    #qrcode {
+      background: white;
+      padding: 16px;
+      border-radius: 16px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+    .url-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: rgba(0,210,255,0.9);
+      word-break: break-all;
+      margin-bottom: 16px;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      text-align: left;
+    }
+    .step-num {
+      background: linear-gradient(135deg, #00d2ff, #7b2fbe);
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: bold; flex-shrink: 0;
+    }
+    .live-badge {
+      display: inline-block;
+      background: rgba(0,255,136,0.15);
+      border: 1px solid rgba(0,255,136,0.4);
+      color: #00ff88;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+  </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="live-badge">◉ CANLI — GitHub Pages</div>
+      <h1>AR Bölüm Tanıtım</h1>
+      <p>Telefonu QR koda tut, tarayıcı açılınca<br><strong
+          style="color:#00d2ff">3D modeli gerçek dünyada
+          gör!</strong></p>
+
+      <div id="qrcode"></div>
+      <div class="url-box"
+        id="url-display">https://emrullah76.github.io/ar-fuar/</div>
+
+      <div class="step"><span class="step-num">1</span> Bu QR kodu fuar
+        standına asın</div>
+      <div class="step"><span class="step-num">2</span> Ziyaretçi
+        kamerasıyla okusun</div>
+      <div class="step"><span class="step-num">3</span> Tarayıcıda AR
+        deneyimi başlasın</div>
+    </div>
+
+    <script>
+    const GITHUB_PAGES_URL = 'https://emrullah76.github.io/ar-fuar/';
+
+    document.getElementById('url-display').textContent = GITHUB_PAGES_URL;
+
+    new QRCode(document.getElementById('qrcode'), {
+      text: GITHUB_PAGES_URL,
+      width: 200,
+      height: 200,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+  </body>
+</html>
